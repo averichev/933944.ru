@@ -21,10 +21,10 @@ const offerDetails = [
   "Марка, модель и год выпуска, если известны.",
   "Состояние, комплектность и необходимые ремонтные работы.",
   "Фотографии общего вида и основных узлов, местонахождение техники.",
-  "Для Trade-in — какая новая техника вас интересует.",
+  "При обмене укажите, какая новая техника вас интересует.",
 ];
 ---
-<SiteLayout title="Сельхозтехника Б/У — выкуп, продажа и Trade-in | ИСВО" description="Выкупаем сельскохозяйственную технику и оборудование Б/У, восстанавливаем и продаём. Предложите свою технику на выкуп или в зачёт новой по программе Trade-in." image={{ src: equipmentSide, alt: "Техника Б/У с транспортёрами на хранении" }} breadcrumbs={breadcrumbs}>
+<SiteLayout title="Сельхозтехника Б/У — выкуп, продажа и обмен | ИСВО" description="Выкупаем сельскохозяйственную технику и оборудование Б/У, восстанавливаем и продаём. Предложите свою технику на выкуп или в зачёт стоимости новой." image={{ src: equipmentSide, alt: "Техника Б/У с транспортёрами на хранении" }} breadcrumbs={breadcrumbs}>
   <article class="used-page" aria-labelledby="used-equipment-title">
     <header class="used-hero used-container">
       <Breadcrumbs items={breadcrumbs} />
@@ -34,7 +34,7 @@ const offerDetails = [
           <h1 id="used-equipment-title">{usedEquipmentNavigation.label}</h1>
           <p class="used-hero__lead">Возвращаем технику<br />в работу</p>
           <p class="used-hero__description">Выкупаем бывшую в эксплуатации сельскохозяйственную технику и оборудование, восстанавливаем их и предлагаем к продаже.</p>
-          <p class="used-hero__description">Хотите обновить парк? Предложите свою технику на выкуп или в зачёт новой по программе <a href="#trade-in">Trade-in</a>.</p>
+          <p class="used-hero__description">Хотите обновить парк? Предложите свою технику на выкуп или <a href="#trade-in">в зачёт стоимости новой</a>.</p>
           <div class="used-hero__actions">
             <a class="button button-primary" href="#offer-equipment">Предложить технику<ArrowRight size={20} stroke-width={1.75} aria-hidden="true" focusable="false" /></a>
             <a class="used-text-link" href={contact.usedEquipmentAvailabilityEmailHref}>Узнать о наличии<ArrowRight size={18} stroke-width={1.75} aria-hidden="true" focusable="false" /></a>
@@ -51,11 +51,11 @@ const offerDetails = [
     <section id="trade-in" class="used-trade" aria-labelledby="trade-in-title">
       <div class="used-container used-trade__grid">
         <div class="used-trade__copy">
-          <p class="eyebrow">Trade-in</p>
+          <p class="eyebrow">Обмен техники</p>
           <h2 id="trade-in-title">Ваша техника —<br />в зачёт новой</h2>
           <p>Предложите имеющуюся технику и оборудование в счёт покупки новой техники ИСВО. Согласованную стоимость зачтём при покупке.</p>
           <p class="used-trade__note">Возможность приёма, стоимость зачёта и доплата согласовываются индивидуально после оценки техники.</p>
-          <a class="button button-primary" href="#offer-equipment">Обсудить Trade-in<ArrowRight size={20} stroke-width={1.75} aria-hidden="true" focusable="false" /></a>
+          <a class="button button-primary" href="#offer-equipment">Обсудить обмен<ArrowRight size={20} stroke-width={1.75} aria-hidden="true" focusable="false" /></a>
         </div>
         <ol class="used-trade__steps" role="list">
           {tradeInSteps.map((step, index) => (
@@ -70,7 +70,7 @@ const offerDetails = [
 
     <section id="offer-equipment" class="used-offer used-container" aria-labelledby="offer-equipment-title">
       <div class="used-offer__copy">
-        <p class="eyebrow">Выкуп и Trade-in</p>
+        <p class="eyebrow">Выкуп и обмен</p>
         <h2 id="offer-equipment-title">Предложите<br />свою технику</h2>
         <p>Отправьте описание и фотографии на почту. Укажите, что вас интересует: выкуп или зачёт в счёт новой техники.</p>
         <a class="button button-primary" href={contact.usedEquipmentEmailHref}>Отправить предложение<ArrowRight size={20} stroke-width={1.75} aria-hidden="true" focusable="false" /></a>

@@ -87,9 +87,9 @@ for (const media of document.querySelectorAll<HTMLElement>("[data-product-media]
         const frame = document.createElement("iframe");
         frame.src = `https://rutube.ru/play/embed/${link.dataset.videoId}?autoplay=true`;
         frame.title = link.dataset.mediaTitle ?? "Видео об оборудовании";
-        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.allow = "autoplay; encrypted-media; picture-in-picture";
         frame.allowFullscreen = true;
-        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.referrerPolicy = "no-referrer";
         content.append(frame);
         const directLink = document.createElement("a");
         directLink.className = "product-lightbox-video__link";

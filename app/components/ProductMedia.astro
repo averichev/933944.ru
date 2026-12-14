@@ -18,13 +18,13 @@ const videoHref = video ? `https://rutube.ru/video/${video.rutubeId}/` : undefin
       {photos.slice(1).map((photo, index) => <ProductPhoto photo={photo} href={largePhotos[index + 1].src} index={index + 1} count={photos.length} />)}
     </div>}
   </div>
-  {video && <a class="product-media__video" href={videoHref} data-product-video data-media-title={video.title}
+  {video && <a class="product-media__video" href={videoHref} rel="noreferrer" data-product-video data-media-title={video.title}
       data-video-id={video.rutubeId} aria-haspopup="dialog">
       <span class="product-media__video-preview">
         <Picture src={video.poster.src} alt={video.poster.alt} width={480} widths={[160, 320, 480]} sizes="(max-width: 639px) 120px, 200px" formats={["avif"]} fallbackFormat="webp" quality={70} loading="lazy" />
         <span class="product-media__play"><Play size={22} stroke-width={1.75} fill="currentColor" aria-hidden="true" focusable="false" /></span>
       </span>
-      <span class="product-media__video-copy"><span class="product-media__video-label">Видео об оборудовании · RUTUBE</span><strong>{video.title}</strong></span>
+      <span class="product-media__video-copy"><strong>{video.title}</strong><span class="product-media__video-label">Нажмите, чтобы загрузить плеер RUTUBE</span></span>
   </a>}
 </div>
 <script>
@@ -56,6 +56,5 @@ const videoHref = video ? `https://rutube.ru/video/${video.rutubeId}/` : undefin
     .product-media__thumbnails { columns: 3; }
     .product-media__thumbnails.is-masonry > :global(.product-media__photo) { width: calc((100% - 20px) / 3); }
     .product-media__video { gap: 12px; margin-top: 20px; padding: 10px; }
-    .product-media__video-label { display: none; }
   }
 </style>

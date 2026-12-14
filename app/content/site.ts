@@ -5,6 +5,15 @@ export const site = {
   description: "Разрабатываем и производим технику для овощеводства. Работаем с хозяйствами с\u00a02007\u00a0года.",
 };
 
+// The owner confirmed the business and correspondence address. EGRIP, 09.12.2026.
+export const operator = {
+  name: "Индивидуальный предприниматель Власов Андрей Вениаминович",
+  inn: "760307948850",
+  ogrnip: "326760000029550",
+  registeredOn: "31.07.2026",
+  registrar: "Управление Федеральной налоговой службы по Ярославской области",
+};
+
 // Contacts from the supplied original website: «Перая версия/контакты.png».
 export const contact = {
   phone: "8 800 222 67 11",
@@ -26,23 +35,19 @@ export const contact = {
   coordinates: { latitude: 57.564704, longitude: 39.834711 },
   emailHref: "mailto:906711@bk.ru?subject=" + encodeURIComponent("Запрос предложения"),
   projectEmailHref: "mailto:906711@bk.ru?subject=" + encodeURIComponent("Индивидуальный проект"),
-  usedEquipmentEmailHref: "mailto:906711@bk.ru?subject=" + encodeURIComponent("Предложение техники Б/У или Trade-in"),
+  usedEquipmentEmailHref: "mailto:906711@bk.ru?subject=" + encodeURIComponent("Выкуп или обмен техники Б/У"),
   usedEquipmentAvailabilityEmailHref: "mailto:906711@bk.ru?subject=" + encodeURIComponent("Наличие техники Б/У"),
   sparePartsEmailHref: "mailto:906711@bk.ru?subject=" + encodeURIComponent("Подбор запасных частей"),
   serviceEmailHref: "mailto:906711@bk.ru?subject=" + encodeURIComponent("Сервисное обращение"),
 };
 
+export const postalAddress = [contact.address.postalCode, contact.address.region,
+  contact.address.locality, contact.address.street].join(", ");
+
 const mapPoint = `${contact.coordinates.longitude},${contact.coordinates.latitude}`;
-const mapBounds = [
-  contact.coordinates.longitude - .007,
-  contact.coordinates.latitude - .003,
-  contact.coordinates.longitude + .007,
-  contact.coordinates.latitude + .003,
-].map(value => value.toFixed(6)).join(",");
 export const contactMap = {
   href: `https://yandex.ru/maps/?ll=${mapPoint}&z=16&pt=${mapPoint},pm2gnm`,
   routeHref: `https://yandex.ru/maps/?rtext=~${contact.coordinates.latitude},${contact.coordinates.longitude}&rtt=auto`,
-  embedHref: `https://www.openstreetmap.org/export/embed.html?bbox=${mapBounds}&layer=mapnik&marker=${contact.coordinates.latitude},${contact.coordinates.longitude}`,
 };
 
 export const equipmentNavigation = { label: "Техника", href: "/#equipment-selector" } as const;
@@ -51,6 +56,7 @@ export const individualProjectNavigation = { label: "Индивидуальны�
 export const sparePartsNavigation = { label: "Запасные части и сервис", href: "/spare-parts-service/" } as const;
 export const aboutNavigation = { label: "О компании", href: "/about/" } as const;
 export const contactsNavigation = { label: "Контакты", href: "/contacts/" } as const;
+export const privacyNavigation = { label: "Политика обработки персональных данных", href: "/privacy/" } as const;
 export const navigation = [
   { label: "Главная", href: "/" },
   equipmentNavigation,

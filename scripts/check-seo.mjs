@@ -61,6 +61,10 @@ for (const [path, file] of html) {
     assert(title && description && h1, "Title, description and H1 must have content");
     assert.equal(attr(one(tag(all, "html"), "html"), "lang"), "ru");
     one(tag(all, "main"), "main");
+    const footer = one(tag(all, "footer"), "footer");
+    if (route !== "/privacy/") {
+      one(tag(nodes(footer), "a").filter(link => attr(link, "href") === "/privacy/"), "Privacy link in footer");
+    }
     const ids = all.map(node => attr(node, "id")).filter(Boolean);
     assert.equal(new Set(ids).size, ids.length, "Duplicate HTML IDs");
     const noindex = /\bnoindex\b/.test(meta(all, "robots"));
@@ -134,11 +138,16 @@ for (const [path, file] of html) {
 for (const [path, file] of html) {
   const route = path.replace(/index\.html$/, "");
   for (const node of await documentFor(file)) {
-    const refs = [attr(node, "href"), attr(node, "src"), ...(attr(node, "srcset") ?? "").split(",").map(part => part.trim().split(/\s+/)[0])].filter(Boolean);
+    const externalLoad = ["script", "iframe", "img", "source", "video", "audio", "embed", "object", "use"].includes(node.tagName)
+      || (node.tagName === "link" && /\b(stylesheet|preload|modulepreload|prefetch|preconnect|dns-prefetch|icon|manifest)\b/.test(attr(node, "rel") ?? ""));
+    const refs = [attr(node, "href"), attr(node, "src"), attr(node, "poster"), node.tagName === "object" && attr(node, "data"), ...(attr(node, "srcset") ?? "").split(",").map(part => part.trim().split(/\s+/)[0])].filter(Boolean);
     for (const ref of refs) {
       try {
         const url = new URL(ref, publicOrigin + route);
-        if (url.origin !== publicOrigin) continue;
+        if (url.origin !== publicOrigin) {
+          assert(!(externalLoad && ["https:", "http:"].includes(url.protocol)), `External resource before visitor interaction: ${ref}`);
+          continue;
+        }
         const target = fileFor(url);
         assert(target, `Broken local link/resource: ${ref}`);
         if (url.hash && target.endsWith(".html")) {

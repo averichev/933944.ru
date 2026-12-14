@@ -3,9 +3,11 @@ import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import MapPin from "@lucide/astro/icons/map-pin";
 import Clock from "@lucide/astro/icons/clock";
+import { Picture } from "astro:assets";
+import mapImage from "../assets/contacts-map.png";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-import { contact, contactMap, contactsNavigation, individualProjectNavigation, sparePartsNavigation } from "../content/site";
+import { contact, contactMap, contactsNavigation, individualProjectNavigation, operator, postalAddress, privacyNavigation, sparePartsNavigation } from "../content/site";
 
 const title = "Контакты — адрес, телефоны и схема проезда | ИСВО";
 const description = `Свяжитесь с ИСВО: ${contact.phone}, ${contact.email}. ${contact.address.region}, ${contact.address.locality}, ${contact.address.street}. ${contact.workingHours}.`;
@@ -41,7 +43,8 @@ const requestTopics = [
         <div class="contact-method">
           <span class="contact-label">Электронная почта</span>
           <a class="contact-method__primary" href={`mailto:${contact.email}`}>{contact.email}<ArrowUpRight size={24} stroke-width={1.75} aria-hidden="true" focusable="false" /></a>
-          <p>К письму можно приложить техническое задание, фотографии или список запчастей.</p>
+          <p>По ссылке откроется ваша почтовая программа. К письму можно приложить техническое задание, фотографии или список запчастей.</p>
+          <a class="contact-privacy" href={`${privacyNavigation.href}#inquiries`}>Как обрабатываются обращения</a>
         </div>
       </address>
     </section>
@@ -65,12 +68,13 @@ const requestTopics = [
         </div>
         <p class="contacts-visit__note">Перед поездкой позвоните, чтобы согласовать время встречи и уточнить проезд.</p>
         <a class="button button-primary" href={contactMap.routeHref} target="_blank" rel="noopener noreferrer">Построить маршрут<ArrowUpRight size={18} stroke-width={1.75} aria-hidden="true" focusable="false" /><span class="sr-only"> в Яндекс Картах, в новой вкладке</span></a>
-        <p class="contacts-coordinates">GPS: <span>{contact.coordinates.latitude}, {contact.coordinates.longitude}</span></p>
+        <p class="contacts-coordinates">Координаты проезда <span>{contact.coordinates.latitude}, {contact.coordinates.longitude}</span></p>
       </div>
-      <div class="contacts-map">
-        <iframe src={contactMap.embedHref} title={`ИСВО на карте — ${contact.address.locality}, ${contact.address.street}`} width="640" height="480" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <figure class="contacts-map">
+        <Picture src={mapImage} alt="Производство ИСВО на Дорожной улице в посёлке Нагорный, рядом с Костромским шоссе." widths={[480, 720, 1000, 1360]} sizes="(max-width: 767px) 100vw, 48vw" width={720} formats={["webp"]} fallbackFormat="png" loading="lazy" />
+        <figcaption>Данные карты © <a href="https://www.openstreetmap.org/copyright" rel="external noreferrer">участники OpenStreetMap</a> (ODbL)</figcaption>
         <a href={contactMap.href} target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах<ArrowUpRight size={18} stroke-width={1.75} aria-hidden="true" focusable="false" /><span class="sr-only"> в новой вкладке</span></a>
-      </div>
+      </figure>
     </section>
 
     <section class="contacts-topics" aria-labelledby="contacts-topics-title">
@@ -84,6 +88,16 @@ const requestTopics = [
           </li>
         ))}
       </ul>
+    </section>
+
+    <section id="owner" class="contacts-owner" aria-labelledby="owner-title">
+      <h2 id="owner-title">Владелец сайта и реквизиты</h2>
+      <p><strong>{operator.name}</strong></p>
+      <p>ИНН {operator.inn} · ОГРНИП {operator.ogrnip}</p>
+      <p>Зарегистрирован {operator.registeredOn}. Регистрирующий орган — {operator.registrar}.</p>
+      <p>Адрес для корреспонденции — {postalAddress}.</p>
+      <p>Обращения владельцу сайта, в том числе по вопросам авторских прав, можно направить на <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+      <p><a href="/component-licenses.txt">Лицензии шрифта, значков и программных компонентов</a></p>
     </section>
   </article>
 </SiteLayout>
@@ -110,6 +124,7 @@ const requestTopics = [
   .contact-method__local { display: flex; align-items: center; margin-top: 16px; font-size: 1.125rem; }
   .contact-method__note { display: block; color: rgb(255 255 255 / .8); font-size: var(--font-size-caption); }
   .contact-method p { max-width: 36ch; margin: 16px 0 0; color: rgb(255 255 255 / .85); font-size: var(--font-size-control); }
+  .contact-method .contact-privacy { display: inline-flex; align-items: center; font-size: var(--font-size-control); text-decoration: underline; text-underline-offset: 4px; }
   .contacts-visit { display: grid; grid-template-columns: minmax(0, .45fr) minmax(0, .55fr); align-items: start; gap: clamp(32px, 4vw, 64px); padding-block: clamp(48px, 6vw, 88px); }
   .contacts-office { margin: 24px 0; font-size: var(--font-size-control); font-weight: 700; }
   .visit-detail { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; margin-top: 24px; }
@@ -121,8 +136,9 @@ const requestTopics = [
   .contacts-visit__note { max-width: 42ch; margin: 24px 0; color: var(--color-muted); font-size: var(--font-size-control); }
   .contacts-coordinates { margin: 16px 0 0; color: var(--color-muted); font-size: var(--font-size-caption); }
   .contacts-coordinates span { white-space: nowrap; }
-  .contacts-map { min-width: 0; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-leaf-card); background: var(--color-white); }
-  .contacts-map iframe { display: block; width: 100%; height: 480px; border: 0; background: var(--color-line); }
+  .contacts-map { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-leaf-card); background: var(--color-white); }
+  .contacts-map :global(img) { display: block; width: 100%; height: auto; }
+  .contacts-map figcaption { padding: 8px 24px; color: var(--color-muted); font-size: var(--font-size-caption); }
   .contacts-map > a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 16px 24px; border-top: 1px solid var(--color-line); color: var(--color-green); font-size: var(--font-size-control); text-underline-offset: 4px; }
   .contacts-map > a > svg { flex: none; }
   .contacts-topics { padding-block: 40px clamp(48px, 6vw, 88px); border-top: 1px solid var(--color-line); }
@@ -133,6 +149,11 @@ const requestTopics = [
   .contacts-topics p { margin: 12px 0 16px; color: var(--color-muted); font-size: var(--font-size-control); }
   .contacts-topics a { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-top: auto; color: var(--color-green); font-size: var(--font-size-control); font-weight: 700; text-underline-offset: 4px; }
   .contacts-topics a > svg { flex: none; }
+  .contacts-owner { padding-block: 36px clamp(48px, 6vw, 88px); border-top: 1px solid var(--color-line); }
+  .contacts-owner h2 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); }
+  .contacts-owner p { max-width: 65ch; margin: 12px 0 0; }
+  .contacts-owner p:first-of-type { margin-top: 24px; }
+  .contacts-owner a, .contacts-map figcaption a { color: var(--color-green); text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 767px) {
     .contacts-container { max-width: 560px; }
     .contacts-header { padding-top: 24px; }
@@ -140,7 +161,6 @@ const requestTopics = [
     .contact-panel { margin-inline: calc(-1 * var(--page-gutter)); padding: 32px var(--page-gutter); }
     .contact-panel__heading > span { display: none; }
     .contact-method__primary { font-size: clamp(1.5rem, 6.5vw, 2rem); }
-    .contacts-map iframe { height: 360px; }
     .contacts-map > a { padding-inline: 20px; }
     .contacts-topics ul { gap: 24px; }
   }
