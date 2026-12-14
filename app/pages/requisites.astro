@@ -1,0 +1,63 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { contact, operator, postalAddress, requisitesNavigation } from "../content/site";
+
+const breadcrumbs = [{ label: "Главная", href: "/" }, requisitesNavigation];
+---
+<SiteLayout title="Реквизиты | ИСВО" description="Сведения о владельце сайта ИСВО, ИНН, ОГРНИП, дата регистрации, адрес для корреспонденции и электронная почта для обращений." breadcrumbs={breadcrumbs}>
+  <article class="requisites" aria-labelledby="requisites-title">
+    <Breadcrumbs items={breadcrumbs} />
+    <h1 id="requisites-title">{requisitesNavigation.label}</h1>
+    <dl>
+      <div>
+        <dt>Владелец сайта</dt>
+        <dd><strong>{operator.name}</strong></dd>
+      </div>
+      <div>
+        <dt>ИНН</dt>
+        <dd>{operator.inn}</dd>
+      </div>
+      <div>
+        <dt>ОГРНИП</dt>
+        <dd>{operator.ogrnip}</dd>
+      </div>
+      <div>
+        <dt>Дата регистрации</dt>
+        <dd>{operator.registeredOn}</dd>
+      </div>
+      <div>
+        <dt>Регистрирующий орган</dt>
+        <dd>{operator.registrar}</dd>
+      </div>
+      <div>
+        <dt>Адрес для корреспонденции</dt>
+        <dd>{postalAddress}</dd>
+      </div>
+      <div>
+        <dt>Электронная почта</dt>
+        <dd>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <p>Для обращений к владельцу сайта, в том числе по вопросам авторских прав.</p>
+        </dd>
+      </div>
+    </dl>
+    <a class="licenses" href="/component-licenses.txt">Лицензии компонентов сайта</a>
+  </article>
+</SiteLayout>
+
+<style>
+  .requisites { max-width: 90ch; margin-inline: auto; padding: 40px var(--page-gutter) clamp(48px, 6vw, 88px); }
+  h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.15; font-weight: 700; letter-spacing: -.035em; }
+  dl { margin: 32px 0 20px; border-bottom: 1px solid var(--color-line); }
+  dl > div { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding-block: 16px; border-top: 1px solid var(--color-line); }
+  dt, p { color: var(--color-muted); font-size: var(--font-size-control); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  p { margin: 4px 0 0; }
+  a { color: var(--color-green); text-decoration: underline; text-underline-offset: 4px; }
+  .licenses { font-size: var(--font-size-control); }
+  @media (max-width: 767px) {
+    .requisites { padding-top: 24px; }
+    dl > div { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

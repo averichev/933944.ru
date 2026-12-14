@@ -62,8 +62,9 @@ for (const [path, file] of html) {
     assert.equal(attr(one(tag(all, "html"), "html"), "lang"), "ru");
     one(tag(all, "main"), "main");
     const footer = one(tag(all, "footer"), "footer");
-    if (route !== "/privacy/") {
-      one(tag(nodes(footer), "a").filter(link => attr(link, "href") === "/privacy/"), "Privacy link in footer");
+    const footerLinks = tag(nodes(footer), "a");
+    for (const href of ["/privacy/", "/requisites/"]) {
+      if (route !== href) one(footerLinks.filter(link => attr(link, "href") === href), `Footer link to ${href}`);
     }
     const ids = all.map(node => attr(node, "id")).filter(Boolean);
     assert.equal(new Set(ids).size, ids.length, "Duplicate HTML IDs");

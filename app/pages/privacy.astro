@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-import { contact, contactsNavigation, operator, postalAddress, privacyNavigation, site } from "../content/site";
+import { contact, operator, postalAddress, privacyNavigation, requisitesNavigation, site } from "../content/site";
 
 const breadcrumbs = [{ label: "Главная", href: "/" }, privacyNavigation];
 ---
@@ -14,7 +14,7 @@ const breadcrumbs = [{ label: "Главная", href: "/" }, privacyNavigation];
     <p>{operator.name} (ИНН {operator.inn}, ОГРНИП {operator.ogrnip}) — оператор персональных данных.
       Политика распространяется на посетителей сайта {new URL(site.url).hostname} и людей, которые обращаются по указанным на нём контактам, в том числе от имени хозяйства.
     </p>
-    <p><a href={`${contactsNavigation.href}#owner`}>Реквизиты и адрес оператора</a></p>
+    <p><a href={requisitesNavigation.href}>Реквизиты и адрес оператора</a></p>
 
     <section>
       <h2>Просмотр сайта</h2>

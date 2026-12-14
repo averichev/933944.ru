@@ -56,6 +56,7 @@ export const individualProjectNavigation = { label: "Индивидуальны�
 export const sparePartsNavigation = { label: "Запасные части и сервис", href: "/spare-parts-service/" } as const;
 export const aboutNavigation = { label: "О компании", href: "/about/" } as const;
 export const contactsNavigation = { label: "Контакты", href: "/contacts/" } as const;
+export const requisitesNavigation = { label: "Реквизиты", href: "/requisites/" } as const;
 export const privacyNavigation = { label: "Политика обработки персональных данных", href: "/privacy/" } as const;
 export const navigation = [
   { label: "Главная", href: "/" },
