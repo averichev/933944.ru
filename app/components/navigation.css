@@ -48,7 +48,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .dialog-email { display: block; width: fit-content; margin: 17px auto 0; font-size: var(--font-size-control); text-underline-offset: 4px; }
 .inquiry-dialog .dialog-email { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--color-green); font-weight: 700; }
 .inquiry-dialog .dialog-mail-note { margin: 4px 0 0; font-size: var(--font-size-caption); text-align: center; color: var(--color-muted); }
-.dialog-privacy { display: block; width: fit-content; margin: 12px auto 0; color: var(--color-green); font-size: var(--font-size-control); text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 1200px) {
   .site-navigation .sidebar-cta { display: none; }
 }

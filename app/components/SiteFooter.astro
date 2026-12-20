@@ -5,6 +5,7 @@ import { contact, contactsNavigation, individualProjectNavigation, privacyNaviga
 import { equipmentDirections, directionHref } from "../content/equipment";
 
 const year = new Date().getFullYear();
+const policyLinkText = "Политикой обработки персональных данных";
 const catalogNavigation = [
   ...equipmentDirections.map(direction => ({ label: direction.title, href: directionHref(direction.id) })),
   usedEquipmentNavigation,
@@ -47,11 +48,16 @@ const catalogNavigation = [
 
     <div class="site-footer__bottom">
       <p>© {year} ИСВО</p>
-      {[contactsNavigation, requisitesNavigation, privacyNavigation].map(item => Astro.url.pathname === item.href ?
+      {[contactsNavigation, requisitesNavigation].map(item => Astro.url.pathname === item.href ?
         <span aria-current="page">{item.label}</span> :
         <a class="site-footer__link" href={item.href}>{item.label}</a>
       )}
       <p class="site-footer__signature">Инженерия. Производство. Сервис.</p>
+      <p class="site-footer__privacy">
+        Обработка персональных данных осуществляется в соответствии <span>с {Astro.url.pathname === privacyNavigation.href ?
+          <span aria-current="page">{policyLinkText}</span> :
+          <a href={privacyNavigation.href}>{policyLinkText}</a>}.</span>
+      </p>
     </div>
   </div>
 </footer>
@@ -82,7 +88,10 @@ const catalogNavigation = [
   .site-footer__catalog [aria-current] { color: var(--color-green); }
   .site-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-top: 16px; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: var(--font-size-caption); }
   .site-footer__bottom p { margin: 0; }
-  .site-footer .site-footer__link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+  .site-footer__bottom a { text-decoration: underline; text-underline-offset: 4px; }
+  .site-footer__link { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-footer__privacy { flex-basis: 100%; text-wrap: balance; }
+  .site-footer__privacy > span { display: inline-block; }
   @media (min-width: 768px) and (max-width: 1199px) {
     .site-footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); }
     .site-footer__contacts { display: block; }
@@ -97,6 +106,6 @@ const catalogNavigation = [
     .site-footer__inner { max-width: 512px; margin-inline: auto; }
     .site-footer__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 32px; }
     .site-footer__brand p { max-width: 34ch; }
-    .site-footer__signature { flex-basis: 100%; order: 1; }
+    .site-footer__signature { flex-basis: 100%; }
   }
 </style>

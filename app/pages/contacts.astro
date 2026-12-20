@@ -7,7 +7,7 @@ import { Picture } from "astro:assets";
 import mapImage from "../assets/contacts-map.png";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-import { contact, contactMap, contactsNavigation, individualProjectNavigation, privacyNavigation, sparePartsNavigation } from "../content/site";
+import { contact, contactMap, contactsNavigation, individualProjectNavigation, sparePartsNavigation } from "../content/site";
 
 const title = "Контакты — адрес, телефоны и схема проезда | ИСВО";
 const description = `Свяжитесь с ИСВО: ${contact.phone}, ${contact.email}. ${contact.address.region}, ${contact.address.locality}, ${contact.address.street}. ${contact.workingHours}.`;
@@ -44,7 +44,6 @@ const requestTopics = [
           <span class="contact-label">Электронная почта</span>
           <a class="contact-method__primary" href={`mailto:${contact.email}`}>{contact.email}<ArrowUpRight size={24} stroke-width={1.75} aria-hidden="true" focusable="false" /></a>
           <p>По ссылке откроется ваша почтовая программа. К письму можно приложить техническое задание, фотографии или список запчастей.</p>
-          <a class="contact-privacy" href={`${privacyNavigation.href}#inquiries`}>Как обрабатываются обращения</a>
         </div>
       </address>
     </section>
@@ -114,7 +113,6 @@ const requestTopics = [
   .contact-method__local { display: flex; align-items: center; margin-top: 16px; font-size: 1.125rem; }
   .contact-method__note { display: block; color: rgb(255 255 255 / .8); font-size: var(--font-size-caption); }
   .contact-method p { max-width: 36ch; margin: 16px 0 0; color: rgb(255 255 255 / .85); font-size: var(--font-size-control); }
-  .contact-method .contact-privacy { display: inline-flex; align-items: center; font-size: var(--font-size-control); text-decoration: underline; text-underline-offset: 4px; }
   .contacts-visit { display: grid; grid-template-columns: minmax(0, .45fr) minmax(0, .55fr); align-items: start; gap: clamp(32px, 4vw, 64px); padding-block: clamp(48px, 6vw, 88px); }
   .contacts-office { margin: 24px 0; font-size: var(--font-size-control); font-weight: 700; }
   .visit-detail { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; margin-top: 24px; }
