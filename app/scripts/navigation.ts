@@ -1,3 +1,5 @@
+import { setupInquiry } from "./inquiry";
+
 export type InquiryDetail = { source: string; intent: "proposal" | "selection"; product?: string };
 
 declare global {
@@ -11,6 +13,7 @@ const inquiryTitle = document.querySelector<HTMLElement>("#inquiry-title")!;
 const inquiryDescription = document.querySelector<HTMLElement>("#inquiry-description")!;
 const inquiryEmail = document.querySelector<HTMLAnchorElement>("[data-inquiry-email]")!;
 const defaultEmailHref = inquiryEmail.href;
+const prepareInquiry = setupInquiry(inquiry);
 let returnFocus: HTMLElement | null = null;
 
 function restoreVisibleFocus(target: HTMLElement) {
@@ -94,12 +97,14 @@ document.addEventListener("click", (event) => {
   if (useFallback) {
     inquiryTitle.textContent = selection ? "Подберём технику под вашу задачу" : "Получить предложение";
     inquiryDescription.textContent = product
-      ? `Вас интересует ${product}. Наши специалисты уточнят комплектацию и подготовят предложение. Позвоните нам или отправьте письмо.`
-      : "Наши специалисты помогут подобрать оборудование и комплектацию. Позвоните нам или отправьте письмо с описанием задачи.";
+      ? `${product}. Уточним комплектацию и подготовим предложение.`
+      : "Позвоните или опишите задачу в форме. Поможем подобрать технику и комплектацию.";
+    prepareInquiry(product);
     const email = new URL(defaultEmailHref);
     if (product) email.search = `?subject=${encodeURIComponent(`Запрос предложения — ${product}`)}`;
     inquiryEmail.href = email.href;
     inquiry.showModal();
+    inquiry.scrollTop = 0;
   }
 });
 

@@ -38,16 +38,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .mobile-menu-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .mobile-menu .navigation-links { margin-top: 35px; }
 .mobile-menu .navigation-contact { padding-bottom: 16px; }
-.inquiry-dialog { width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 42px 32px 32px; border-radius: 5px; box-shadow: 0 24px 80px rgb(10 25 17 / .2); }
-.inquiry-close { position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; }
-.dialog-eyebrow { margin: 8px 0 24px; padding-right: 24px; font-size: var(--font-size-caption); line-height: 1.6; color: var(--color-green); text-transform: uppercase; letter-spacing: .09em; }
-.inquiry-dialog h2 { margin: 0; font-size: clamp(25px, 5vw, 34px); line-height: 1.15; letter-spacing: -.04em; }
-.inquiry-dialog > p:not(.dialog-eyebrow):not(.contact-note) { margin: 20px 0 25px; font-size: var(--font-size-body); line-height: 1.7; color: var(--color-muted); }
-.dialog-phone { font-size: 1.75rem; font-weight: 700; text-decoration: none; letter-spacing: -.04em; white-space: nowrap; }
-.inquiry-dialog .button { width: 100%; margin-top: 30px; }
-.dialog-email { display: block; width: fit-content; margin: 17px auto 0; font-size: var(--font-size-control); text-underline-offset: 4px; }
-.inquiry-dialog .dialog-email { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--color-green); font-weight: 700; }
-.inquiry-dialog .dialog-mail-note { margin: 4px 0 0; font-size: var(--font-size-caption); text-align: center; color: var(--color-muted); }
 @media (min-width: 1200px) {
   .site-navigation .sidebar-cta { display: none; }
 }

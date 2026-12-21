@@ -44,6 +44,17 @@ export const contact = {
 export const postalAddress = [contact.address.postalCode, contact.address.region,
   contact.address.locality, contact.address.street].join(", ");
 
+// The server includes the same wording and revision in the delivered message.
+export const inquiryConsent = {
+  version: "2026-12-20",
+  label: "Даю согласие на обработку персональных данных для ответа на мой запрос.",
+  text: [
+    `Оператор — ${operator.name}, ${postalAddress}. Согласие даю добровольно. Оно касается моего сообщения, указанных мной имени, телефона и электронной почты, выбранной модели, даты и версии согласия.`,
+    "Для рассмотрения запроса, подготовки предложения и связи со мной оператор может собирать, записывать, хранить, уточнять, использовать, передавать для доставки письма и удалять эти данные с применением средств автоматизации. Сайт размещён в Timeweb Cloud, для доставки используется Почта Mail.",
+    `Согласие действует до завершения ответа и связанных с запросом переговоров или до отзыва. Отозвать его можно по адресу ${contact.email} или письмом по адресу оператора. Согласие не распространяется на рекламные рассылки.`,
+  ],
+};
+
 const mapPoint = `${contact.coordinates.longitude},${contact.coordinates.latitude}`;
 export const contactMap = {
   href: `https://yandex.ru/maps/?ll=${mapPoint}&z=16&pt=${mapPoint},pm2gnm`,

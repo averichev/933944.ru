@@ -11,5 +11,8 @@ export default defineConfig({
   integrations: [sitemap()],
   devToolbar: { enabled: false },
   build: { assets: "assets", inlineStylesheets: "always" },
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    server: { proxy: { "/api/inquiry/": "http://127.0.0.1:14322" } },
+  },
 });

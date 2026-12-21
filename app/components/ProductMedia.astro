@@ -6,17 +6,37 @@ import type { Product } from "../content/products";
 
 interface Props { product: Product; }
 const { product } = Astro.props;
-const photos = product.image ? [product.image, ...(product.gallery ?? [])] : [];
+const groups = product.gallery ?? [];
+const photos = product.image ? [product.image, ...groups.flatMap(group => group.photos)] : [];
+// Keep a single lightbox sequence, including across modification headings.
+const blocks = groups.map(group => ({
+  title: group.title,
+  masonry: group.layout !== "rows" && group.photos.length >= 3,
+  lines: group.layout === "rows"
+    ? Array.from({ length: Math.ceil(group.photos.length / 3) }, (_, i) => group.photos.slice(i * 3, i * 3 + 3))
+    : [group.photos],
+}));
 const largePhotos = await Promise.all(photos.map(photo => getImage({ src: photo.src, width: Math.min(2400, photo.src.width), format: "webp", quality: 85 })));
 const video = product.video;
 const videoHref = video ? `https://rutube.ru/video/${video.rutubeId}/` : undefined;
 ---
 <div class="product-media" data-product-media>
   <div class="product-media__photos" role="group" aria-label={`Фотографии ${product.name}`}>
-    {photos[0] && <ProductPhoto photo={photos[0]} href={largePhotos[0].src} index={0} count={photos.length} fullWidth />}
-    {photos.length > 1 && <div class="product-media__thumbnails" data-product-thumbnails>
-      {photos.slice(1).map((photo, index) => <ProductPhoto photo={photo} href={largePhotos[index + 1].src} index={index + 1} count={photos.length} />)}
-    </div>}
+    {photos[0] && <ProductPhoto photo={photos[0]} href={largePhotos[0].src} index={0} count={photos.length} />}
+    {blocks.map(group => (
+      <div class="product-media__group" role={group.title ? "group" : undefined} aria-label={group.title}>
+        {group.title && <h2>{group.title}</h2>}
+        {group.lines.map(line => (
+          <div class={group.masonry ? "product-media__thumbnails" : "product-media__row"}
+            data-product-thumbnails={group.masonry ? "" : undefined}>
+            {line.map(photo => {
+              const index = photos.indexOf(photo);
+              return <ProductPhoto photo={photo} href={largePhotos[index].src} index={index} count={photos.length} columns={Math.min(3, line.length)} />;
+            })}
+          </div>
+        ))}
+      </div>
+    ))}
   </div>
   {video && <a class="product-media__video" href={videoHref} rel="noreferrer" data-product-video data-media-title={video.title}
       data-video-id={video.rutubeId} aria-haspopup="dialog">
@@ -34,6 +54,10 @@ const videoHref = video ? `https://rutube.ru/video/${video.rutubeId}/` : undefin
 <style>
   .product-media { min-width: 0; }
   .product-media__photos { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 12px; }
+  .product-media__group { display: grid; gap: 10px; min-width: 0; }
+  .product-media__group h2 { margin: 10px 0 2px; font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
+  .product-media__row { display: flex; align-items: center; gap: 10px; }
+  .product-media__row > :global(.product-media__photo) { flex: var(--photo-ratio) 1 0; }
   .product-media__thumbnails { min-width: 0; columns: 3; column-gap: 10px; }
   .product-media__thumbnails > :global(.product-media__photo) { break-inside: avoid; margin-bottom: 10px; }
   .product-media__thumbnails.is-masonry { columns: auto; }

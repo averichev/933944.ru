@@ -18,7 +18,7 @@ export interface Product {
   specs: { label: string; value: string }[];
   image?: ProductImage;
   /** Additional photographs, after the main image. Layout also supports a single image. */
-  gallery?: ProductImage[];
+  gallery?: { title?: string; layout?: "rows"; photos: ProductImage[] }[];
   video?: { rutubeId: string; title: string; poster: ProductImage };
   /** Supplied catalog sheet or image; provenance for future content updates, not a public URL. */
   source: string;
@@ -48,7 +48,7 @@ const productContent: Product[] = [
   },
   {
     slug: "skr-144", direction: "seeding", name: "Сеялка кассетная СКР", purpose: "Точный высев в рассадные кассеты",
-    description: "Ручная механическая сеялка для высева семян овощных и цветочных культур в рассадные кассеты. Изготавливается под размер и число ячеек вашей кассеты: 25, 64, 81, 90, 96, 100, 125, 144 и другие варианты.",
+    description: "Сеялка механическая ручная кассетная (СКР) точного высева предназначена для высева семян в рассадные кассеты. Изготавливаем сеялки под любые кассеты, в том числе на 25, 64, 81, 90, 96, 100, 125 и 144 ячейки. Всегда в наличии сеялки для кассет на 144 ячейки размером 400 × 400 (395 × 395) мм.",
     operation: [
       "Сначала маркер формирует углубления в заполненной почвосмесью кассете. Затем сеялка распределяет семена по ячейкам через трубки-семяпроводы. Верхнюю высевающую часть раскачивают, не удерживая всю сеялку на весу.",
       "Высевающий лоток вырезан из цельного алюминия на станке с ЧПУ. Малый зазор между лотком и плитой высевающего аппарата препятствует попаданию семян между ними. Толщину дна лотка рассчитывают в зависимости от калибра семян.",

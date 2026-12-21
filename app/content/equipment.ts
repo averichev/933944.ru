@@ -1,5 +1,5 @@
 import type { ImageMetadata } from "astro";
-import seeding from "../assets/hero-seeding.jpg";
+import { productMedia } from "./product-media";
 import cultivator from "../assets/hero-cultivator.jpg";
 import harvesting from "../assets/equipment/harvesting-nout-18.jpg";
 import processing from "../assets/equipment/storage-processing.jpg";
@@ -33,10 +33,9 @@ export const equipmentDirections: EquipmentDirection[] = [
     catalogDescription: "Сеялка кассетная СКР, маркер кассетный и посевной стол в сборе с сеялкой и маркером. Оборудование для высева семян овощных и цветочных культур под разные рассадные кассеты.",
     selectionAdvice: "Для подбора посевного оборудования укажите культуру, размер кассеты и число ячеек. Сеялку и маркер изготавливаем под разные кассеты, включая 25, 64, 81, 90, 96, 100, 125 и 144 ячейки. Калибр отверстий высевающего лотка согласуем под семена.",
     image: {
-      src: seeding,
-      alt: "Кассета с грунтом и рабочий узел посевного оборудования",
-      focus: "50% 52%",
-      mobileFocus: "50% 52%",
+      ...productMedia["skr-144"].image,
+      focus: "center",
+      mobileFocus: "center",
     },
   },
   {

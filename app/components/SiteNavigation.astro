@@ -1,5 +1,5 @@
 ---
-import ArrowRight from "@lucide/astro/icons/arrow-right";
+import InquiryDialog from "./InquiryDialog.astro";
 import Menu from "@lucide/astro/icons/menu";
 import X from "@lucide/astro/icons/x";
 import PhoneCall from "@lucide/astro/icons/phone-call";
@@ -38,19 +38,7 @@ const equipmentCurrent = Astro.url.pathname.startsWith("/catalog/") ? "location"
   <NavigationLinks />
   <NavigationContacts />
 </dialog>
-<dialog class="inquiry-dialog" aria-labelledby="inquiry-title" aria-describedby="inquiry-description">
-  <button class="close-button inquiry-close" type="button" aria-label="Закрыть окно" data-close-dialog>
-    <X size={20} stroke-width={1.75} aria-hidden="true" focusable="false" />
-  </button>
-  <p class="dialog-eyebrow">Напрямую с производителем</p>
-  <h2 id="inquiry-title">Получить предложение</h2>
-  <p id="inquiry-description">Наши специалисты помогут подобрать оборудование и комплектацию. Позвоните нам или отправьте письмо с описанием задачи.</p>
-  <a class="dialog-phone" href={contact.phoneHref}>{contact.phone}</a>
-  <p class="contact-note">бесплатно по России</p>
-  <a class="button button-primary" href={contact.phoneHref}><PhoneCall size={20} stroke-width={1.75} aria-hidden="true" focusable="false" />Позвонить специалисту</a>
-  <a class="dialog-email" href={contact.emailHref} data-inquiry-email>Отправить письмо<ArrowRight size={18} stroke-width={1.75} aria-hidden="true" focusable="false" /></a>
-  <p class="dialog-mail-note">{contact.email} · откроется ваша почтовая программа</p>
-</dialog>
+<InquiryDialog />
 
 <script>
   import "../scripts/navigation";
